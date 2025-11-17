@@ -400,6 +400,22 @@ Exit Code:
 
 Returns 0 on success and non-zero on error.
 
+getfileblocklocations
+---------------------
+
+Usage: `hadoop fs -getfileblocklocations [-offset <n>] [-length <n>] <path> [<path> ...]`
+
+Return the block metadata reported by `FileSystem#getFileBlockLocations` for each path. The optional `-offset` and `-length` flags control the byte range that is inspected; both default to the entire file. The command prints one line per block with the path, block index, offset, length, and the resolved hosts, transfer addresses, cached hosts, and topology paths.
+
+Examples:
+
+* `hadoop fs -getfileblocklocations /datasets/events/2025-11-17.parquet`
+* `hadoop fs -getfileblocklocations -offset 134217728 -length 67108864 /datasets/bigfile`
+
+Exit Code:
+
+Returns 0 on success and non-zero on error.
+
 help
 ----
 
